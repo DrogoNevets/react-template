@@ -32,7 +32,12 @@ All colors must be defined in `src/styles/_colors.scss`. This file contains:
 
 **Enforced Rules:**
 
-- ❌ No hex colors, rgb(), rgba(), hsl(), hsla() outside the color palette
+- ❌ No
+  - hex colors,
+  - rgb(),
+  - rgba(),
+  - hsl(),
+  - hsla() outside the color palette
 - ✅ All colors must use variables from `_colors.scss`
 - ✅ Modern SCSS with `@use` instead of `@import`
 
