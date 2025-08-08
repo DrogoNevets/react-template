@@ -1,0 +1,47 @@
+# Configuration for automatic labeling of PRs based on file changes
+
+# Documentation changes
+documentation:
+  - '*.md'
+  - 'docs/**/*'
+
+# Configuration changes
+config:
+  - '*.json'
+  - '*.yml'
+  - '*.yaml'
+  - '.github/**/*'
+  - 'package.json'
+  - 'yarn.lock'
+  - 'tsconfig*.json'
+  - 'vite.config.*'
+  - 'eslint.config.*'
+
+# Source code changes
+frontend:
+  - 'src/**/*'
+  - 'public/**/*'
+
+# Styling changes
+styles:
+  - '**/*.scss'
+  - '**/*.css'
+
+# Testing changes
+tests:
+  - '**/*.test.*'
+  - '**/*.spec.*'
+  - 'src/setupTests.*'
+  - 'jest.config.*'
+
+# TypeScript changes
+typescript:
+  - '**/*.ts'
+  - '**/*.tsx'
+  - 'tsconfig*.json'
+
+# Dependencies
+dependencies:
+  - 'package.json'
+  - 'yarn.lock'
+  - 'package-lock.json'
