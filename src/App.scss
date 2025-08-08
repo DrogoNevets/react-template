@@ -40,6 +40,38 @@
 
 .card {
   padding: 2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.counter-controls {
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  flex-direction: column;
+  display: inline-flex;
+
+  > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+
+    > button {
+      width: 100%;
+    }
+  }
+}
+
+.counter-display {
+  font-size: 1.2em;
+  font-weight: bold;
+  min-width: 60px;
+  text-align: center;
 }
 
 .read-the-docs {

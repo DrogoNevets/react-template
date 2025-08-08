@@ -24,33 +24,20 @@ const App: React.FC = () => {
       </div>
       <h1>React Template</h1>
       <div className="card">
-        <div
-          style={{
-            display: 'flex',
-            gap: '8px',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '16px',
-          }}
-        >
-          <Button onClick={decrement} disabled={!canDecrement}>
-            -
-          </Button>
-          <span
-            style={{
-              fontSize: '1.2em',
-              fontWeight: 'bold',
-              minWidth: '60px',
-              textAlign: 'center',
-            }}
-          >
-            {count}
-          </span>
-          <Button onClick={increment} disabled={!canIncrement}>
-            +
-          </Button>
+        <div className="counter-controls">
+          <div>
+            <Button onClick={decrement} disabled={!canDecrement}>
+              -
+            </Button>
+            <span className="counter-display">{count}</span>
+            <Button onClick={increment} disabled={!canIncrement}>
+              +
+            </Button>
+          </div>
+          <div>
+            <Button onClick={reset}>Reset Counter</Button>
+          </div>
         </div>
-        <Button onClick={reset}>Reset Counter</Button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
