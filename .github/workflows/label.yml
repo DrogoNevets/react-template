@@ -11,6 +11,7 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
+      labels: write
     steps:
       - name: Label PR based on files changed
         uses: actions/labeler@v5
