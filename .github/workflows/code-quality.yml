@@ -47,4 +47,9 @@ jobs:
         run: yarn build
 
       - name: Analyze bundle size
-        run: npx vite-bundle-analyzer dist/
+        run: |
+          echo "Build completed successfully"
+          echo "Bundle size analysis:"
+          du -sh dist/
+          echo "Detailed file sizes:"
+          find dist/ -type f -name "*.js" -o -name "*.css" | head -10 | xargs ls -lh
