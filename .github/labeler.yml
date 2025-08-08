@@ -35,8 +35,6 @@ tests:
       - any-glob-to-any-file:
           - '**/*.test.*'
           - '**/*.spec.*'
-          - 'src/setupTests.*'
-          - 'jest.config.*'
 
 # TypeScript changes
 typescript:

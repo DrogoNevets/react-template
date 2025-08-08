@@ -65,13 +65,7 @@ src/
 │   ├── useCounter.ts   # Type-safe counter hook
 │   └── index.ts        # Hook exports
 ├── styles/             # SCSS stylesheets
-│   ├── _colors.scss    # Color palette (all colors defined here)
-│   └── index.scss      # Global styles
-├── types/              # TypeScript type definitions
-│   ├── counter.ts      # Counter-related types
-│   └── index.ts        # Type exports
-├── utils/              # Utility functions
-│   └── index.ts        # Type-safe utilities
+│   └── _colors.scss    # Color palette (all colors defined here)
 ├── assets/             # Static assets
 ├── App.tsx             # Main application component
 ├── App.scss            # App-specific styles
@@ -156,7 +150,6 @@ function useCounter(options: UseCounterOptions): UseCounterReturn {
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string;
   readonly VITE_APP_VERSION: string;
-  readonly VITE_API_URL: string;
 }
 ```
 

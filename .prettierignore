@@ -20,9 +20,6 @@ pnpm-lock.yaml
 # Logs
 *.log
 
-# Coverage
-coverage/
-
 # IDE
 .vscode/
 .idea/
