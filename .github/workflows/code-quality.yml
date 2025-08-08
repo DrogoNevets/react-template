@@ -47,7 +47,12 @@ jobs:
         run: yarn build
 
       - name: Analyze bundle size
-        run: npx vite-bundle-analyzer dist/
+        run: |
+          echo "Build completed successfully"
+          echo "Bundle size analysis:"
+          du -sh dist/
+          echo "Detailed file sizes:"
+          find dist/ -type f -name "*.js" -o -name "*.css" | head -10 | xargs ls -lh
 
   lighthouse:
     name: Lighthouse CI
@@ -66,12 +71,14 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Build project
-        run: yarn build
+      - name: Build project for Lighthouse
+        run: NODE_ENV=development yarn build
 
-      - name: Run Lighthouse CI
+      - name: Serve built files and run Lighthouse CI
         run: |
-          npm install -g @lhci/cli@0.12.x
-          lhci autorun
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+          yarn global add @lhci/cli@0.12.x serve
+          yarn serve -s dist -l 8080 &
+          SERVER_PID=$!
+          sleep 10
+          yarn lhci autorun --config=lighthouserc.js
+          kill $SERVER_PID || true
