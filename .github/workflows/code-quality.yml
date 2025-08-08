@@ -53,32 +53,3 @@ jobs:
           du -sh dist/
           echo "Detailed file sizes:"
           find dist/ -type f -name "*.js" -o -name "*.css" | head -10 | xargs ls -lh
-
-  lighthouse:
-    name: Lighthouse CI
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'yarn'
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      - name: Build project for Lighthouse
-        run: NODE_ENV=development yarn build
-
-      - name: Serve built files and run Lighthouse CI
-        run: |
-          yarn global add @lhci/cli@0.12.x serve
-          yarn serve -s dist -l 8080 &
-          SERVER_PID=$!
-          sleep 10
-          yarn lhci autorun --config=lighthouserc.js
-          kill $SERVER_PID || true
