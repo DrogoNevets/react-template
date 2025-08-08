@@ -1,0 +1,68 @@
+@use '../styles/colors' as colors;
+
+.button {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 0.5em 1em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: colors.$primary-500;
+  color: colors.$text-inverse;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid colors.$focus-color;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background-color: colors.$neutral-300;
+    color: colors.$text-disabled;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: colors.$primary-600;
+  }
+
+  // Variants
+  &--secondary {
+    background-color: colors.$secondary-500;
+    &:hover:not(:disabled) {
+      background-color: colors.$secondary-600;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: colors.$primary-500;
+    border-color: colors.$primary-500;
+    &:hover:not(:disabled) {
+      background-color: colors.$primary-500;
+      color: colors.$text-inverse;
+    }
+  }
+
+  &--success {
+    background-color: colors.$success-500;
+    &:hover:not(:disabled) {
+      background-color: colors.$success-600;
+    }
+  }
+
+  &--warning {
+    background-color: colors.$warning-500;
+    &:hover:not(:disabled) {
+      background-color: colors.$warning-600;
+    }
+  }
+
+  &--error {
+    background-color: colors.$error-500;
+    &:hover:not(:disabled) {
+      background-color: colors.$error-600;
+    }
+  }
+}
