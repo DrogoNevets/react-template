@@ -30,6 +30,7 @@
   // Variants
   &--secondary {
     background-color: colors.$secondary-500;
+
     &:hover:not(:disabled) {
       background-color: colors.$secondary-600;
     }
@@ -39,6 +40,7 @@
     background-color: transparent;
     color: colors.$primary-500;
     border-color: colors.$primary-500;
+
     &:hover:not(:disabled) {
       background-color: colors.$primary-500;
       color: colors.$text-inverse;
@@ -47,6 +49,7 @@
 
   &--success {
     background-color: colors.$success-500;
+
     &:hover:not(:disabled) {
       background-color: colors.$success-600;
     }
@@ -54,6 +57,7 @@
 
   &--warning {
     background-color: colors.$warning-500;
+
     &:hover:not(:disabled) {
       background-color: colors.$warning-600;
     }
@@ -61,6 +65,7 @@
 
   &--error {
     background-color: colors.$error-500;
+
     &:hover:not(:disabled) {
       background-color: colors.$error-600;
     }
